@@ -1,0 +1,283 @@
+/* --- BASE Y TIPOGRAFÍA --- */
+body {
+  background-color: #f1f5f9;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  color: #1e293b;
+}
+
+.content-wrapper {
+  max-width: 850px;
+  margin: 3rem auto;
+  padding: 0 20px;
+}
+
+.main-title {
+  font-size: 2.2rem;
+  margin: 0;
+  color: #0f172a;
+}
+
+.section-subtitle {
+  color: #64748b;
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+/* --- HEADER Y NAVEGACIÓN --- */
+.main-header {
+  background: #ffffff;
+  padding: 1.2rem 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #4361ee;
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a,
+.modal-trigger {
+  text-decoration: none;
+  color: #64748b;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.modal-trigger:hover {
+  color: #4361ee;
+}
+
+/* --- FORMULARIO E INPUTS --- */
+.card-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+  margin: 2rem 0;
+}
+
+.main-input,
+.input-edit {
+  width: 100%;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.main-input {
+  padding: 1.2rem;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.input-edit {
+  padding: 0.8rem;
+  border-color: #4361ee;
+  margin-bottom: 8px;
+}
+
+/* --- TARJETAS DE TAREAS --- */
+.task-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  border-left: 6px solid #4361ee;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.task-card:hover {
+  transform: translateX(10px) translateY(-2px);
+  box-shadow: 0 15px 30px rgba(67, 97, 238, 0.1);
+}
+
+.task-card.is-completed {
+  border-left-color: #10b981;
+  background-color: #f8fafc;
+  opacity: 0.9;
+}
+
+.task-title-text {
+  margin: 0;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: color 0.2s;
+}
+
+.task-title-text:hover {
+  color: #4361ee;
+}
+
+.text-strikethrough {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+/* --- BOTONES Y ANIMACIONES --- */
+.btn-add-main,
+.btn-action,
+.btn-save,
+.btn-cancel,
+.btn-social {
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-add-main:hover:not(:disabled),
+.btn-action:hover,
+.btn-save:hover,
+.btn-cancel:hover,
+.btn-social:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-add-main:active,
+.btn-action:active,
+.btn-save:active {
+  transform: scale(0.95);
+}
+
+.btn-add-main {
+  width: 100%;
+  padding: 1.2rem;
+  background: #4361ee;
+  color: white;
+  border-radius: 12px;
+}
+
+.btn-action {
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+.check {
+  background: #d1fae5;
+  color: #10b981;
+  margin-right: 8px;
+}
+.delete {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.btn-save {
+  background: #10b981;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+.btn-cancel {
+  background: #94a3b8;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-left: 10px;
+}
+
+.github {
+  background: #24292e;
+  color: white;
+}
+.linkedin {
+  background: #0077b5;
+  color: white;
+}
+.btn-social {
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* --- MODAL (POSICIÓN Y X REPARADAS) --- */
+.modal-state {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+.modal-state:checked + .modal-overlay {
+  display: flex;
+}
+
+.modal-container {
+  background: white;
+  padding: 3rem;
+  border-radius: 2rem;
+  width: 90%;
+  max-width: 550px;
+  border-left: 12px solid #4361ee;
+}
+
+/* Alineación de la X */
+.modal-header-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Animación de la X corregida */
+.modal-close-btn {
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #94a3b8;
+  display: inline-block;
+  transition: color 0.3s, transform 0.2s, scale 0.3s;
+}
+
+.modal-close-btn:hover {
+  color: #ef4444;
+  transform: rotate(90deg) scale(1.2);
+}
+
+/* --- FOOTER Y OTROS --- */
+.app-footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 5rem;
+}
+
+.footer-name {
+  font-weight: 800;
+  margin: 0;
+  color: #1e293b;
+}
+.footer-info {
+  color: #64748b;
+  margin-top: 5px;
+}
+
+button:disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+}

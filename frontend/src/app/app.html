@@ -1,0 +1,128 @@
+<header class="main-header">
+  <div class="logo">TaskMaster</div>
+  <nav class="nav-links">
+    <a href="#tasks">Mis Tareas</a>
+    <label for="about-toggle" class="modal-trigger">Sobre Mí</label>
+  </nav>
+</header>
+
+<input type="checkbox" id="about-toggle" class="modal-state" />
+<div class="modal-overlay">
+  <div class="modal-container">
+    <div class="modal-header-row">
+      <label for="about-toggle" class="modal-close-btn" title="Cerrar modal">✕</label>
+    </div>
+    <span class="profile-tag">Ingeniero de Sistemas | Universidad del Magdalena</span>
+    <h1>Stiven De Jesus Torres Herrera</h1>
+    <p class="profile-bio">
+      Desarrollador con más de <strong>2 años de experiencia</strong>. Especialista en crear
+      soluciones eficientes utilizando arquitecturas modernas.
+    </p>
+    <div class="profile-socials">
+      <a
+        href="https://github.com/stivenpow"
+        target="_blank"
+        class="btn-social github"
+        title="GitHub"
+        >GitHub</a
+      >
+      <a
+        href="https://www.linkedin.com/in/stiven-torres-herreraing/"
+        target="_blank"
+        class="btn-social linkedin"
+        title="LinkedIn"
+        >LinkedIn</a
+      >
+    </div>
+  </div>
+</div>
+
+<main class="content-wrapper">
+  <section id="tasks">
+    <div class="section-header">
+      <h2 class="main-title">Gestión de Tareas</h2>
+      <p class="section-subtitle">Organiza y supervisa tus actividades diarias</p>
+    </div>
+
+    <div class="card-form">
+      <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="form-layout">
+        <input
+          type="text"
+          formControlName="title"
+          class="main-input"
+          placeholder="¿Qué tarea tienes pendiente? (mín. 3 carac.)"
+        />
+        <textarea
+          formControlName="description"
+          class="main-input"
+          placeholder="Añade una descripción más detallada..."
+        ></textarea>
+        <button type="submit" [disabled]="taskForm.invalid" class="btn-add-main">
+          Añadir Tarea
+        </button>
+      </form>
+    </div>
+
+    <hr class="separator" />
+
+    <div class="task-grid">
+      @for (task of (tasks$ | async); track task.id) {
+      <div class="task-card" [class.is-completed]="task.completed">
+        <div class="task-body">
+          @if (editingTaskId === task.id) {
+          <div class="edit-box">
+            <input #valEdit [value]="task.title" (input)="(0)" class="input-edit" />
+            <textarea #descEdit [value]="task.description" class="input-edit"></textarea>
+            <div class="edit-actions">
+              <button
+                class="btn-save"
+                [disabled]="valEdit.value.length < 3"
+                (click)="saveEdit(task, valEdit.value, descEdit.value)"
+                title="Guardar"
+              >
+                Guardar
+              </button>
+              <button class="btn-cancel" (click)="cancelEdit()" title="Cancelar">Cancelar</button>
+            </div>
+          </div>
+          } @else {
+          <div class="view-box">
+            <h3
+              (click)="startEdit(task)"
+              class="task-title-text"
+              [class.text-strikethrough]="task.completed"
+              title="Haz clic para editar"
+            >
+              {{ task.title }}
+              <span class="edit-pencil">✏️</span>
+            </h3>
+            <p class="task-desc-text" [class.text-muted]="task.completed">{{ task.description }}</p>
+            <small class="task-date">📅 {{ task.created_at | date : 'mediumDate' }}</small>
+          </div>
+          }
+        </div>
+
+        @if (editingTaskId !== task.id) {
+        <div class="task-actions">
+          <button
+            class="btn-action check"
+            (click)="toggleComplete(task)"
+            [title]="task.completed ? 'Reabrir' : 'Completar'"
+          >
+            {{ task.completed ? '↩️' : '✓' }}
+          </button>
+          <button class="btn-action delete" (click)="deleteTask(task.id)" title="Eliminar">
+            ✕
+          </button>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p class="footer-name">Desarrollado con ❤️ por Stiven Torres | FastApi - Angular OnPush & RxJS</p>
+  <p class="footer-info">Ingeniero de Sistemas • Universidad del Magdalena</p>
+</footer>
